@@ -1,0 +1,56 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="logo-icon">dashboard</mat-icon>
+        Observability Platform
+      </mat-card-title>
+      <mat-card-subtitle>Enterprise Monitoring Solution</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+      <div *ngIf="error" class="error-message">
+        <mat-icon>error</mat-icon>
+        {{ error }}
+      </div>
+
+      <form (ngSubmit)="login()">
+        <mat-form-field class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput [(ngModel)]="username" name="username" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="password" name="password" required>
+          <button mat-icon-button matSuffix (click)="togglePasswordVisibility()" type="button">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="full-width login-button" [disabled]="loading">
+          <mat-icon>login</mat-icon>
+          Sign In
+        </button>
+      </form>
+
+      <div class="demo-section">
+        <h3>Demo Accounts</h3>
+        <button mat-stroked-button (click)="demoAdmin()" [disabled]="loading" class="demo-button">
+          <mat-icon>admin_panel_settings</mat-icon>
+          Admin (admin/admin123)
+        </button>
+        <button mat-stroked-button (click)="demoOperator()" [disabled]="loading" class="demo-button">
+          <mat-icon>person</mat-icon>
+          Operator (operator/operator123)
+        </button>
+      </div>
+    </mat-card-content>
+
+    <mat-card-footer>
+      <p class="footer-text">Powered by .NET 10 + Angular</p>
+    </mat-card-footer>
+  </mat-card>
+</div>

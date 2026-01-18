@@ -1,0 +1,44 @@
+<div class="app-container" *ngIf="isLoggedIn; else loginPage">
+  <mat-toolbar color="primary">
+    <h1>{{ title }}</h1>
+    <span class="spacer"></span>
+    <button mat-icon-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <mat-sidenav-container>
+    <mat-sidenav #sidenav mode="side" opened>
+      <mat-nav-list>
+        <mat-list-item routerLink="/dashboard" (click)="sidenav.close()">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/logs" (click)="sidenav.close()">
+          <mat-icon matListItemIcon>description</mat-icon>
+          <span matListItemTitle>Logs</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/metrics" (click)="sidenav.close()">
+          <mat-icon matListItemIcon>trending_up</mat-icon>
+          <span matListItemTitle>Metrics</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/health-checks" (click)="sidenav.close()">
+          <mat-icon matListItemIcon>health_and_safety</mat-icon>
+          <span matListItemTitle>Health Checks</span>
+        </mat-list-item>
+        <mat-list-item routerLink="/alerts" (click)="sidenav.close()">
+          <mat-icon matListItemIcon>notifications</mat-icon>
+          <span matListItemTitle>Alerts</span>
+        </mat-list-item>
+      </mat-nav-list>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<ng-template #loginPage>
+  <app-login></app-login>
+</ng-template>

@@ -1,0 +1,100 @@
+<div class="dashboard-container">
+  <mat-toolbar>
+    <h2>Dashboard</h2>
+    <span class="spacer"></span>
+    <button mat-raised-button color="primary" (click)="refresh()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </mat-toolbar>
+
+  <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+  <div *ngIf="error" class="error-message">
+    <mat-icon>error</mat-icon>
+    {{ error }}
+  </div>
+
+  <div *ngIf="stats" class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Total Logs</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.totalLogs | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Total Metrics</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.totalMetrics | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card stat-card-healthy">
+      <mat-card-header>
+        <mat-card-title>Healthy Services</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.healthyServices | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card stat-card-unhealthy">
+      <mat-card-header>
+        <mat-card-title>Unhealthy Services</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.unhealthyServices | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-header>
+        <mat-card-title>Active Alerts</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.activeAlerts | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card stat-card-alert">
+      <mat-card-header>
+        <mat-card-title>Triggered Alerts</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h1 class="stat-value">{{ stats.triggeredAlerts | number }}</h1>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="metrics-card">
+    <mat-card-header>
+      <mat-card-title>Top Metrics</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="stats?.topMetrics || []" class="metrics-table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Metric Name</th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="value">
+          <th mat-header-cell *matHeaderCellDef>Value</th>
+          <td mat-cell *matCellDef="let element">{{ element.value | number: '1.2-2' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="lastUpdated">
+          <th mat-header-cell *matHeaderCellDef>Last Updated</th>
+          <td mat-cell *matCellDef="let element">{{ element.lastUpdated | date: 'short' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['name', 'value', 'lastUpdated']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['name', 'value', 'lastUpdated'];"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>
